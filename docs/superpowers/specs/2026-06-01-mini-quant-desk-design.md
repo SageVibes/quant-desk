@@ -2,7 +2,7 @@
 
 **Date:** 2026-06-01
 **Status:** design, pending review → build plan
-**Repo:** `~/builds/quant-desk` (separate from `~/LinkedIn`, matches `deal-engine-poc` pattern)
+**Repo:** `quant-desk` (standalone)
 
 ---
 
@@ -51,7 +51,7 @@ on the sub, has native tool use, spawns subagents, and runs Python via Bash.
 | Layer | Choice | Why |
 |---|---|---|
 | **Brain** | Claude Code on the Max sub | zero key, the user already has it |
-| **Analysts** | Claude Code subagents (the `deal-engine-poc` pattern) | native tool use, no langchain |
+| **Analysts** | Claude Code subagents | native tool use, no langchain |
 | **Data** | `yfinance` via Bash/Python | free, no account, no key |
 | **Gate** | hand-rolled pandas/numpy backtest (NOT vectorbt) | light, transparent, every line explainable to a beginner |
 | **Exec** | Alpaca **paper** only | the one optional key; free; paper = no real money |
