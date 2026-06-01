@@ -1,6 +1,6 @@
 from quant_desk.spec import StrategySpec
 from quant_desk.gate import GateResult
-from quant_desk.narrate import explain_spec, explain_gate
+from quant_desk.narrate import explain_spec, explain_gate, honest_warnings
 
 def _result(passed, beat=True, sharpe=True, dd=True):
     return GateResult(
@@ -25,3 +25,14 @@ def test_explain_gate_blocked_states_reason_and_verdict():
 def test_explain_gate_pass_unlocks():
     text = explain_gate(_result(passed=True))
     assert "PASS" in text.upper() or "unlock" in text.lower()
+
+def test_honest_warnings_cover_the_key_traps():
+    text = honest_warnings().lower()
+    # the index-fund alternative must always be present
+    assert "index fund" in text
+    # the past-winner / past-performance trap
+    assert "past" in text
+    # explicit not-financial-advice disclaimer
+    assert "not financial advice" in text
+    # concentration risk of a single stock
+    assert "one stock" in text or "single stock" in text

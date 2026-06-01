@@ -4,7 +4,7 @@ import os
 import sys
 from .spec import StrategySpec, SpecError
 from .gate import run_gate
-from .narrate import explain_spec, explain_gate
+from .narrate import explain_spec, explain_gate, honest_warnings
 from .trade import place_paper_order, TradeBlocked
 
 # Default strategy when the user (or skill) doesn't supply a spec.
@@ -25,6 +25,7 @@ def _cmd_backtest(args) -> int:
     print(explain_spec(spec))
     res = run_gate(spec, window=args.window)
     print(explain_gate(res))
+    print(f"\n{honest_warnings()}")
     return 0
 
 def _cmd_trade(args) -> int:
@@ -32,6 +33,7 @@ def _cmd_trade(args) -> int:
     print(explain_spec(spec))
     res = run_gate(spec, window=args.window)
     print(explain_gate(res))
+    print(f"\n{honest_warnings()}")
     try:
         msg = place_paper_order(res, qty=args.qty, keys=_alpaca_keys())
     except TradeBlocked as e:

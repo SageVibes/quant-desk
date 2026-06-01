@@ -35,3 +35,26 @@ def explain_gate(res: GateResult) -> str:
                      "A strategy that doesn't clearly beat 'just buy the index' "
                      "isn't worth your money, so no trade.")
     return "\n".join(lines)
+
+def honest_warnings() -> str:
+    """Plain-English caveats shown on every run, whether the gate passed or not.
+
+    These encode the hard lessons of out-of-sample testing: most stock-picking +
+    timing loses to a low-cost index fund, and a backtest is not a prediction.
+    """
+    return "\n".join([
+        "Before you act — a few honest truths:",
+        "  - The simplest alternative is a low-cost S&P 500 index fund (e.g. SPY or "
+        "VOO): buy it and do nothing. The numbers above show how this pick compares "
+        "to exactly that. For most people, most of the time, the index is the "
+        "smarter, calmer choice.",
+        "  - Past-winner trap: this was tested on the PAST only. The stock/strategy "
+        "that won the last year or two often does NOT win the next — past performance "
+        "does not predict future returns.",
+        "  - Timing usually loses: jumping in and out often earns LESS than simply "
+        "holding, and real-world costs and taxes (not modeled here) make it worse.",
+        "  - Concentration risk: one stock can fall hard and not recover. Never put "
+        "in money you can't afford to lose.",
+        "  - This is an educational tool on a paper (pretend-money) account. It is "
+        "NOT financial advice. If in doubt, talk to a licensed advisor.",
+    ])

@@ -68,7 +68,19 @@ $HOME/.claude/skills/quant-desk/.venv/bin/quant-desk backtest <TICKER> --spec '<
 ```
 Show the engine's narrated gate output verbatim (it already explains the metrics).
 
-**Step 6/6 — Verdict.**
+**Step 6/6 — Verdict + honest advice.**
+ALWAYS end with these truths, whether PASS or BLOCK (this is what makes the desk give
+*good* advice instead of confident bad advice):
+- The simplest alternative is a low-cost S&P 500 index fund (SPY/VOO) — buy it and do
+  nothing. State how this pick compared to just holding the index. For most people,
+  most of the time, the index is the smarter, calmer choice.
+- Past-winner trap: this was tested on the PAST only; last year's winner often loses
+  next year. Past performance does not predict future returns.
+- Timing usually loses to simply holding, and real costs/taxes (not modeled) make it
+  worse. One stock = concentrated risk. This is education on a paper account, NOT
+  financial advice.
+
+Then:
 - If the gate PASSED: SAY the strategy cleared every check, and offer:
   "Want me to place a paper trade (simulated money)? Run:
   `quant-desk trade <TICKER> --paper`." Place it only if the user agrees.
