@@ -20,7 +20,9 @@ def explain_spec(spec: StrategySpec) -> str:
 def explain_gate(res: GateResult) -> str:
     s, b = res.strat_stats, res.bench_stats
     lines = [
-        f"Safety gate - tested on real prices {res.window_start} to {res.window_end}:",
+        f"Safety gate - judged OUT-OF-SAMPLE on held-out prices {res.oos_start} to "
+        f"{res.oos_end} (the strategy never 'saw' this slice), after ~{res.cost_bps:.0f} "
+        f"bps cost on each of its {res.n_trades} trades:",
         f"  The strategy returned {s['total_return']:.0%}. "
         f"Just holding the S&P 500 returned {b['total_return']:.0%}.",
         f"  Checks  ->  beat the market: {'yes' if res.beat_spy else 'no'} | "

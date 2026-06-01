@@ -85,12 +85,25 @@ That refusal is the whole point.
 
 ## How the gate decides (the safety layer)
 
-A strategy is allowed to trade **only if it clears all three checks** over the backtest window:
+The gate is **walk-forward and cost-aware**: the strategy's signal is built on the
+full price history, but the PASS/FAIL decision is made only on the **held-out final
+half of the window** — data the verdict was not chosen from — and **trading costs are
+charged on every position change**. This blocks strategies that look great in-sample
+but fall apart out-of-sample (the classic backtest trap).
+
+On that held-out, after-cost slice, a strategy is allowed to trade **only if it clears
+all three checks**:
 1. **Beat the market** — higher total return than holding the S&P 500 (SPY).
 2. **Positive Sharpe** — a reward-for-risk score above zero (steadier gains, not luck).
 3. **Calmer than holding the stock** — its worst peak-to-bottom drop is no deeper
    than simply buying and holding that same stock. (A timing strategy's job is to
    sidestep the worst falls, so this is the fair comparison.)
+
+> **What rigor can and can't do:** walk-forward + costs make the *gate* trustworthy —
+> it won't pass a strategy that only worked on paper. But it cannot fix stock
+> *selection* based on past performance: last year's best stock is often next year's
+> laggard. That's why every run leads with the index-fund baseline and the
+> past-winner warning. For most people, most of the time, a low-cost index fund wins.
 
 If any check fails, the trade is **blocked**. The AI's opinion does not override this.
 

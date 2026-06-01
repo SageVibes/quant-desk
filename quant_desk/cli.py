@@ -23,7 +23,7 @@ def _alpaca_keys():
 def _cmd_backtest(args) -> int:
     spec = _resolve_spec(args.ticker, args.spec)
     print(explain_spec(spec))
-    res = run_gate(spec, window=args.window)
+    res = run_gate(spec, window=args.window, cost_bps=args.cost_bps)
     print(explain_gate(res))
     print(f"\n{honest_warnings()}")
     return 0
@@ -31,7 +31,7 @@ def _cmd_backtest(args) -> int:
 def _cmd_trade(args) -> int:
     spec = _resolve_spec(args.ticker, args.spec)
     print(explain_spec(spec))
-    res = run_gate(spec, window=args.window)
+    res = run_gate(spec, window=args.window, cost_bps=args.cost_bps)
     print(explain_gate(res))
     print(f"\n{honest_warnings()}")
     try:
@@ -51,13 +51,17 @@ def main(argv=None) -> int:
         sp = sub.add_parser(name, help="analyze + gate a ticker")
         sp.add_argument("ticker")
         sp.add_argument("--spec", default=None, help="StrategySpec JSON")
-        sp.add_argument("--window", default="1y")
+        sp.add_argument("--window", default="2y")
+        sp.add_argument("--cost-bps", dest="cost_bps", type=float, default=10.0,
+                        help="trading cost per position change, in basis points")
 
     tp = sub.add_parser("trade", help="place a gated paper order")
     tp.add_argument("ticker")
     tp.add_argument("--paper", action="store_true", required=True)
     tp.add_argument("--spec", default=None)
-    tp.add_argument("--window", default="1y")
+    tp.add_argument("--window", default="2y")
+    tp.add_argument("--cost-bps", dest="cost_bps", type=float, default=10.0,
+                    help="trading cost per position change, in basis points")
     tp.add_argument("--qty", type=int, default=1)
 
     args = p.parse_args(argv)
