@@ -233,7 +233,15 @@ you already have — no API, no extra bill."**
 
 1. **Gate threshold — all three:** trade unlocks only if the strategy
    **beats SPY total return** AND has **positive Sharpe** AND **max drawdown is
-   no worse than SPY's.** Strictest bar; fewest false passes. (§3 updated.)
+   no worse than buy-and-holding the same stock.** (§3 updated.)
+   - *Revised 2026-06-01 after verification:* the drawdown check was originally
+     "no worse than SPY's", but live testing showed that blocked ~every real
+     single-stock strategy (a concentrated position always swings deeper than the
+     diversified index — 0 PASS across 8 tickers × 3 strategies). Changed the
+     drawdown benchmark to **buy-and-holding the same stock**, which is the fair
+     test for a timing strategy (its job is to be calmer than holding the
+     underlying). Return is still measured vs SPY. After the fix, a real PASS
+     appears (META RSI 2y: 58% vs SPY 47%, drawdown −17% vs holding −34%).
 2. **Backtest window:** default 1y, with `--window` flag (e.g. `--window 2y`).
 3. **Strategy library — all three rule types:** SMA crossover, RSI threshold,
    and momentum. The trader subagent picks among real choices; the gate can

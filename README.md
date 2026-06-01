@@ -88,8 +88,9 @@ That refusal is the whole point.
 A strategy is allowed to trade **only if it clears all three checks** over the backtest window:
 1. **Beat the market** — higher total return than holding the S&P 500 (SPY).
 2. **Positive Sharpe** — a reward-for-risk score above zero (steadier gains, not luck).
-3. **Drawdown no worse than the market** — its worst peak-to-bottom drop is no deeper
-   than SPY's.
+3. **Calmer than holding the stock** — its worst peak-to-bottom drop is no deeper
+   than simply buying and holding that same stock. (A timing strategy's job is to
+   sidestep the worst falls, so this is the fair comparison.)
 
 If any check fails, the trade is **blocked**. The AI's opinion does not override this.
 

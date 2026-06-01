@@ -25,7 +25,7 @@ def explain_gate(res: GateResult) -> str:
         f"Just holding the S&P 500 returned {b['total_return']:.0%}.",
         f"  Checks  ->  beat the market: {'yes' if res.beat_spy else 'no'} | "
         f"steady enough (positive Sharpe): {'yes' if res.positive_sharpe else 'no'} | "
-        f"not riskier than the market (drawdown): {'yes' if res.dd_ok else 'no'}",
+        f"calmer than just holding the stock (drawdown): {'yes' if res.dd_ok else 'no'}",
     ]
     if res.passed:
         lines.append("  Verdict: PASS - the strategy cleared every check. "

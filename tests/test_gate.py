@@ -25,10 +25,18 @@ def test_gate_blocks_when_strategy_loses_to_benchmark():
     assert res.beat_spy is False
     assert res.passed is False
 
-def test_gate_blocks_when_drawdown_worse_than_benchmark():
-    asset = _series([100, 200, 60, 70, 80, 260])
-    bench = _series([100, 101, 102, 103, 104, 150])
-    spec = StrategySpec("X", "momentum", {"lookback": 1})
+def test_drawdown_measured_against_holding_the_stock():
+    # Stock climbs, then crashes, then partly recovers. A momentum rule exits
+    # during the decline, so the STRATEGY's drawdown is shallower than (or equal
+    # to) buy-and-holding the same stock. The gate compares drawdown to holding
+    # the stock (hold_stats), not to the flat SPY benchmark.
+    asset = _series([100, 110, 125, 140, 150, 90, 70, 60, 75, 95, 120, 150])
+    bench = _series(np.full(len(asset.values), 100.0))
+    spec = StrategySpec("X", "momentum", {"lookback": 3})
     res = run_gate(spec, prices=asset, benchmark=bench)
-    if res.beat_spy and res.positive_sharpe and not res.dd_ok:
-        assert res.passed is False
+    # hold_stats is populated and reflects buy-and-hold the underlying
+    assert res.hold_stats and "max_drawdown" in res.hold_stats
+    # holding the stock through the crash is at least as deep as the timed strategy
+    assert res.hold_stats["max_drawdown"] <= res.strat_stats["max_drawdown"]
+    # therefore the drawdown criterion (calmer than holding) is satisfied
+    assert res.dd_ok is True

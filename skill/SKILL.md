@@ -78,7 +78,8 @@ Show the engine's narrated gate output verbatim (it already explains the metrics
 ## Hard rules
 
 - Gloss jargon on first use: Sharpe ("reward-for-risk score — higher is steadier
-  gains"), drawdown ("the worst peak-to-bottom drop along the way"), SMA ("simple
+  gains"), drawdown ("the worst peak-to-bottom drop along the way; the gate checks
+  the strategy's drop is no worse than simply holding the same stock"), SMA ("simple
   moving average — the average price over the last N days"), RSI ("a 0–100 momentum
   gauge; low = oversold, high = overbought").
 - Never place or imply a trade the gate blocked.
