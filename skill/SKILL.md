@@ -57,8 +57,10 @@ with the analysts' outputs; show both cases side by side.
 **Step 4/6 — The trader proposes a plan.**
 SAY: "Based on the debate, the trader picks one concrete rule." Dispatch `qd-trader`
 with everything above. Capture the ```json StrategySpec block from its reply. Then
-also dispatch `qd-risk-manager` with that spec and relay its sizing advice (and the
-reminder that the gate, not the risk manager, is the hard stop).
+dispatch `qd-risk-manager` with that spec PLUS the current share price and the key
+market data from Step 1 (so its dollar sizing is accurate — don't make it guess the
+price). Relay its sizing advice and the reminder that the gate, not the risk manager,
+is the hard stop.
 
 **Step 5/6 — The safety gate (the important part).**
 SAY: "Before risking a single cent, I test that exact rule against real prices and
