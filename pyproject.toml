@@ -17,3 +17,6 @@ quant-desk = "quant_desk.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["quant_desk*"]
+
+[tool.pytest.ini_options]
+markers = ["network: hits live yfinance; skip with -m 'not network'"]
