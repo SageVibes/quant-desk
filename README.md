@@ -126,3 +126,7 @@ By default quant-desk needs **no Anthropic API key**. If you are an advanced use
 *wants* to run the analyst desk on the paid Anthropic API (or a framework like
 TradingAgents) instead of your Claude Code subscription, that path exists but is
 out of scope for v1 and requires an `ANTHROPIC_API_KEY`. Most users should ignore this.
+
+---
+
+Built by Muhammad at [consultance.ai](https://consultance.ai) — AI systems for finance teams. Full operator guide: [AI in finance](https://consultance.ai/guides/ai-in-finance).
