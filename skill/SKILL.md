@@ -19,13 +19,18 @@ The Python engine lives next to this skill. On first use, ensure the venv exists
 
 ```bash
 DESK="$HOME/.claude/skills/quant-desk"
-if [ ! -x "$DESK/.venv/bin/quant-desk" ]; then
+# uv puts the venv interpreter in .venv/Scripts on Windows, .venv/bin elsewhere
+venv_py() { [ -x "$DESK/.venv/Scripts/python.exe" ] && echo "$DESK/.venv/Scripts/python.exe" || echo "$DESK/.venv/bin/python"; }
+if [ ! -x "$(venv_py)" ]; then
   echo "First run — setting up the data tools (yfinance + pandas). One moment…"
-  ( cd "$DESK" && uv venv --python 3.12 .venv && . .venv/bin/activate && uv pip install -e . )
+  ( cd "$DESK" && uv venv --python 3.12 .venv && uv pip install -e . --python "$(venv_py)" )
 fi
 ```
 
-Run all engine commands as: `$HOME/.claude/skills/quant-desk/.venv/bin/quant-desk ...`
+Run all engine commands through the venv interpreter, resolved as above:
+`"$(venv_py)" -m quant_desk.cli ...`
+
+Do not hardcode `.venv/bin/quant-desk` — that path does not exist on Windows.
 
 ## Commands
 
@@ -66,7 +71,7 @@ is the hard stop.
 SAY: "Before risking a single cent, I test that exact rule against real prices and
 compare it to simply holding the S&P 500." Run:
 ```bash
-$HOME/.claude/skills/quant-desk/.venv/bin/quant-desk backtest <TICKER> --spec '<captured JSON>'
+"$(venv_py)" -m quant_desk.cli backtest <TICKER> --spec '<captured JSON>'
 ```
 Show the engine's narrated gate output verbatim (it already explains the metrics).
 

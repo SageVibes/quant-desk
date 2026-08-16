@@ -15,8 +15,16 @@ cp -R "$SRC/quant_desk" "$DEST/quant_desk"
 cp "$SRC/pyproject.toml" "$DEST/pyproject.toml"
 
 echo "Bootstrapping Python env (yfinance + pandas)..."
-( cd "$DEST" && uv venv --python 3.12 .venv && \
-  . .venv/bin/activate && uv pip install -e . )
+( cd "$DEST"
+  uv venv --python 3.12 .venv
+  # uv puts the venv interpreter in .venv/Scripts on Windows (Git Bash), .venv/bin elsewhere.
+  # Install with --python rather than activating: one command, correct on both.
+  if [ -x "$DEST/.venv/Scripts/python.exe" ]; then
+    VENV_PY="$DEST/.venv/Scripts/python.exe"
+  else
+    VENV_PY="$DEST/.venv/bin/python"
+  fi
+  uv pip install -e . --python "$VENV_PY" )
 
 echo ""
 echo "Done. In Claude Code, type:  /quant-desk run AAPL"
